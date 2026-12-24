@@ -1,0 +1,97 @@
+{
+  "address": "0x1296da72914EA99a6Ac0D0c94Afba2D890dFA25b",
+  "facts": {
+    "address": "0x1296da72914EA99a6Ac0D0c94Afba2D890dFA25b",
+    "chain": "bsc",
+    "codeSize": 6526,
+    "isContract": true,
+    "owner": "0x783b594F0c3C6B8D534432E528420B3f37F942c2",
+    "proxyImplementation": null,
+    "cekAman": {
+      "safe": 1,
+      "scam": 0,
+      "proofSafe": 1,
+      "proofScam": 0,
+      "status": "safe"
+    }
+  },
+  "sourcify": {
+    "match": "exact_match"
+  },
+  "intel": {
+    "audit": {
+      "intent": "SMART_CONTRACT_AUDIT_GENERAL",
+      "ok": true,
+      "answer": {
+        "answer": {
+          "answer": "**Risk level: HIGH (precautionary default, not a finding from analysing this contract).**\n\nI could not inspect the code or bytecode of 0x1296da72914EA99a6Ac0D0c94Afba2D890dFA25b on BNB Smart Chain (chain 56). The audit provider needed an endpoint-mapping step that did not complete. No source, ABI or bytecode was retrieved, and I could not confirm whether the contract is verified. The contract-specific findings below are therefore all 'not determined', and I have not invented any. I rate the contract high until it is shown otherwise, for two reasons:\n- Its behaviour is unknown, and a free claim/mint contract is a common wallet-drainer and approval-phishing pattern.\n- A contract that cannot be inspected is a risk in itself. If BscScan shows no verified source, that alone justifies keeping the rating at high.\n\n**Per-category status (none verified on-chain for this address)**\n\n| Risk | Status | What would make it a problem |\n|---|---|---|\n| Owner-only drain/withdraw | Not determined | An `onlyOwner` function that sends BNB or tokens out, or sweeps user-approved tokens. A free claim should hold no user funds, so any such function is a red flag. |\n| Mint-to-self / unrestricted mint | Not determined | An owner-callable mint with no cap or per-claimer limit, or a claim function that can mint to an arbitrary address. This is high risk if supply is uncapped. |\n| Blacklist | Not determined | Blacklist/blocklist mappings or `onlyOwner` transfer restrictions that can freeze holders. This is medium to high, depending on whether the owner is a multisig or renounced. |\n| Fee-on-transfer | Not determined | Tax logic in `_transfer` or `_update`, or a settable fee with no upper bound. This is high if the fee can be set to 100%. |\n| Unlimited approval requests | Not determined | A claim flow that asks for `approve(spender, MaxUint256)` or `setApprovalForAll`. A free claim needs no approval at all, so this is a strong scam signal and high risk. |\n| Upgradeable proxy | Not determined | An EIP-1967 proxy, a `delegatecall` pattern, an `upgradeTo` function or an initializer. If the admin is an EOA, the logic can be swapped after you interact, which is high risk. |\n\n**What the rating means**\n- The rating changes if the source is verified and shows no owner-controlled fund movement, no uncapped mint, no blacklist or fee setter, no approval requirement, and no proxy or delegatecall. In that case it could fall to low, or to medium if there is only a bounded admin function.\n- Any one of the following keeps or confirms high: unverified source, an approval request, an owner drain or mint, or an EOA-administered proxy.\n\n**Fastest ways to settle it**\n1. On BscScan, check the Contract tab for the verified checkmark. Also check 'Read as Proxy' and the EIP-1967 implementation slot, and review the owner/admin address and the recent transactions.\n2. Paste the verified source here for a source-level review of each category above.\n3. Run the address through GoPlus, De.Fi or Token Sniffer, and simulate the claim transaction (Tenderly or a wallet preview) before signing.\n4. Until then, do not sign any approval for this contract. Use a throwaway wallet with no valuable assets."
+        },
+        "miner": "",
+        "cost_usd": 0,
+        "payment": {
+          "rail": "escrow",
+          "billed_usd": 0.1,
+          "authorized_usd": 0.1
+        }
+      },
+      "cost_usd": 0.1
+    },
+    "holders": {
+      "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+      "ok": true,
+      "answer": {
+        "answer": {
+          "token": "0x1296da72914EA99a6Ac0D0c94Afba2D890dFA25b",
+          "chain": "bsc",
+          "holders_count": 0,
+          "token_symbol": "UNKNOWN"
+        },
+        "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+        "miner": "Praman Desk Sovereign Compliance & Spend Guard Miner (id 6314)",
+        "result_shape": "intent",
+        "field_status": {
+          "token": "ok",
+          "chain": "ok",
+          "holders_count": "ok",
+          "token_symbol": "ok"
+        },
+        "cost_usd": 0.01,
+        "payment": {
+          "rail": "escrow",
+          "billed_usd": 0.01,
+          "authorized_usd": 0.1,
+          "receipt": {
+            "receipt_hash": "0x98b5901b5c5fac70ebacd7f5552e2d4ee89512df186aa57bab245eeaca456ab9",
+            "rail": "escrow",
+            "payer": "0x0330251f9d2bbe63eb61fd0f592a50dfe24143a3",
+            "miner": "6314",
+            "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 261,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1798069773
+          }
+        }
+      },
+      "cost_usd": 0.01
+    }
+  },
+  "decision": {
+    "verdict": "BLOCK",
+    "reasons": [
+      "CAUTION: has an owner (0x783b594F0c3C6B8D534432E528420B3f37F942c2) with admin powers — check what they can do",
+      "BLOCK: paid smart-contract audit intelligence rates it high risk",
+      "CAUTION: only 0 holders — very new or unused"
+    ],
+    "evidence": [
+      "bytecode 6526 bytes on BSC",
+      "Sourcify: exact_match",
+      "Cek Aman community: 1 SAFE (1 proof-backed), 0 SCAM (0 proof-backed)",
+      "Telegraph SMART_CONTRACT_AUDIT_GENERAL: risk high",
+      "Telegraph TOKEN_HOLDER_COUNT_GENERAL: 0 holders"
+    ],
+    "cost_usd": 0.11,
+    "asks": 2
+  }
+}
